@@ -64,19 +64,19 @@ let wrongSound = new Audio("https://www.soundjay.com/buttons/sounds/button-10.mp
 // 📚 Words
 let words = {
 english: [
-["hello","yes","no","please","thanks","apple","dog","cat","food","water","milk","bread","house","car","book","pen","sun","moon","day","night","happy","sad","big","small","hot","cold"],
-["school","teacher","student","family","friend","city","country","music","movie","game","phone","computer","internet","table","chair","window","door","road","store","market","coffee","travel","hotel","language","question","answer"],
-["technology","communication","development","experience","education","information","environment","improvement","opportunity","knowledge","government","business","relationship","management","organization","responsibility","achievement","performance","decision","analysis"]
+["hello","yes","no","please","thanks","apple","dog","cat","food","water","milk","bread","house","car","book","pen","sun","moon","day","night"],
+["school","teacher","student","family","friend","city","music","movie","game","computer","internet","travel","hotel","language","question","answer"],
+["technology","communication","development","experience","education","information","environment","opportunity","knowledge","business"]
 ],
 spanish: [
-["hola","si","no","gracias","por favor","manzana","perro","gato","comida","agua","leche","pan","casa","coche","libro","lapiz","sol","luna","dia","noche","feliz","triste","grande","pequeno","caliente","frio"],
-["escuela","maestro","estudiante","familia","amigo","ciudad","pais","musica","pelicula","juego","telefono","computadora","internet","mesa","silla","ventana","puerta","calle","tienda","mercado","cafe","viaje","hotel","idioma","pregunta","respuesta"],
-["tecnologia","comunicacion","desarrollo","experiencia","educacion","informacion","ambiente","mejora","oportunidad","conocimiento","gobierno","negocio","relacion","gestion","organizacion","responsabilidad","logro","rendimiento","decision","analisis"]
+["hola","si","no","gracias","por favor","manzana","perro","gato","comida","agua","leche","pan","casa","coche","libro","lapiz"],
+["escuela","maestro","estudiante","familia","amigo","ciudad","musica","pelicula","juego","computadora","internet"],
+["tecnologia","comunicacion","desarrollo","experiencia","educacion","informacion"]
 ],
 french: [
-["bonjour","oui","non","merci","sil vous plait","pomme","chien","chat","nourriture","eau","lait","pain","maison","voiture","livre","stylo","soleil","lune","jour","nuit","heureux","triste","grand","petit","chaud","froid"],
-["ecole","professeur","etudiant","famille","ami","ville","pays","musique","film","jeu","telephone","ordinateur","internet","table","chaise","fenetre","porte","route","magasin","marche","cafe","voyage","hotel","langue","question","reponse"],
-["technologie","communication","developpement","experience","education","information","environnement","amelioration","opportunite","connaissance","gouvernement","entreprise","relation","gestion","organisation","responsabilite","realisation","performance","decision","analyse"]
+["bonjour","oui","non","merci","sil vous plait","pomme","chien","chat","nourriture","eau","lait","pain","maison","voiture"],
+["ecole","professeur","etudiant","famille","ami","ville","musique","film","jeu","ordinateur"],
+["technologie","communication","developpement","experience","education","information"]
 ]
 };
 
@@ -121,7 +121,7 @@ window.onload = function(){
   }
 }
 
-// 🔥 STREAK SYSTEM
+// 🔥 STREAK
 function updateStreak(){
   let today = new Date().toDateString();
 
@@ -139,7 +139,7 @@ function updateStreak(){
   }
 }
 
-// 🔁 NEXT WORD (NO REPEATS)
+// 🔁 NO REPEATS
 function nextWord(){
   let list = words[currentLanguage][level];
 
@@ -187,18 +187,22 @@ function startVoice(){
   document.getElementById("voiceResult").innerText="🎤 Listening...";
 
   recognition.onresult = function(e){
-    handleAnswer(e.results[0][0].transcript.toLowerCase(), true);
+    handleAnswer(e.results[0][0].transcript, true);
   };
 }
 
 // CHECK
 function check(){
-  handleAnswer(document.getElementById("answer").value.toLowerCase(), false);
+  handleAnswer(document.getElementById("answer").value, false);
 }
 
-// LOGIC
+// ✅ FIXED (CASE INSENSITIVE)
 function handleAnswer(input, voice){
-  if(input === currentWord){
+
+  let user = input.trim().toLowerCase();
+  let correct = currentWord.toLowerCase();
+
+  if(user === correct){
     xp += 10;
     dailyXP += 10;
     correctStreak++;
