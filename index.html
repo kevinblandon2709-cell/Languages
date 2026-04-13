@@ -160,20 +160,45 @@ function nextWord(){
   document.getElementById("voiceResult").innerText="";
 }
 
-// 🔊 SPEAK
+// 🔊 ULTRA CLEAN VOICE
 function speakWord(speed = 1){
   let utterance = new SpeechSynthesisUtterance(currentWord);
 
   let voices = speechSynthesis.getVoices();
-  let voice = voices.find(v =>
-    currentLanguage==="spanish"?v.lang.includes("es"):
-    currentLanguage==="french"?v.lang.includes("fr"):
-    v.lang.includes("en")
-  );
+
+  let preferredVoices = [
+    "Google US English",
+    "Google UK English Female",
+    "Samantha",
+    "Daniel",
+    "Google español",
+    "Paulina",
+    "Google français",
+    "Amelie"
+  ];
+
+  let voice = null;
+
+  for(let name of preferredVoices){
+    voice = voices.find(v => v.name.includes(name));
+    if(voice) break;
+  }
+
+  if(!voice){
+    voice = voices.find(v =>
+      currentLanguage==="spanish"?v.lang.includes("es"):
+      currentLanguage==="french"?v.lang.includes("fr"):
+      v.lang.includes("en")
+    );
+  }
 
   if(voice) utterance.voice = voice;
 
-  utterance.rate = speed;
+  utterance.rate = speed === 0.6 ? 0.65 : 0.85;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  speechSynthesis.cancel();
   speechSynthesis.speak(utterance);
 }
 
@@ -196,7 +221,7 @@ function check(){
   handleAnswer(document.getElementById("answer").value, false);
 }
 
-// ✅ FIXED (CASE INSENSITIVE)
+// ✅ CASE INSENSITIVE
 function handleAnswer(input, voice){
 
   let user = input.trim().toLowerCase();
